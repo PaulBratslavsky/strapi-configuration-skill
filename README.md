@@ -1,178 +1,86 @@
 # Strapi Configuration Skill
 
-A Claude Code skill that scaffolds fully configured Strapi projects with content types, seed data, public API access, and auto-populate middleware — ready to use out of the box.
+A skill for Claude Code (and other coding agents that read `SKILL.md` files) that creates a Strapi 5 project for a kind of website. The project comes with its content types, components, seed content with images and relations, a populate middleware per content type, and a REST API. The skill checks the API before it finishes.
 
-## Installation
+You pick a preset (blog, e-commerce, portfolio, restaurant) or describe your site. The agent then creates the project, its first admin user, the content model and the seed content, starts Strapi and checks every endpoint.
 
-Claude Code discovers skills automatically from `.claude/skills/` directories. This skill should be placed at:
+## Install
 
-```
-<project-root>/.claude/skills/strapi-configuration/
-```
+Copy this folder to one of these places, then start a new Claude Code session:
 
-**For this project (strapi-core monorepo)**, the skill is already installed at:
-```
-.claude/skills/strapi-configuration/SKILL.md
-```
+- `<your-folder>/.claude/skills/strapi-configuration/` for one folder
+- `~/.claude/skills/strapi-configuration/` for every folder
 
-**For other projects**, copy the entire `strapi-configuration/` directory into `.claude/skills/`:
-```bash
-cp -r .claude/skills/strapi-configuration /path/to/other-project/.claude/skills/
-```
+It needs Node.js 22 to 26 and npm. It works in an empty folder.
 
-**For global access** (available across all projects), place it in your home directory:
-```bash
-cp -r .claude/skills/strapi-configuration ~/.claude/skills/
-```
+## Use
 
-After placing the skill, restart Claude Code (or start a new session) for it to be discovered. You can verify by typing `/strapi-configuration` in Claude Code.
-
-## Quick Start
+Ask for a project in plain words:
 
 ```
-/strapi-configuration blog /tmp/my-blog
+Create a Strapi blog project in ./my-blog
+Create a Strapi project for a yoga studio: classes, teachers, a weekly schedule, a homepage and an about page
+Add the restaurant preset to my Strapi project in ./site
+Create a French-only Strapi site for a bakery. The API must be private.
 ```
 
-This creates a complete Strapi blog project with articles, authors, categories, tags, and pages — all with seed data and public API endpoints.
+| Preset | Content |
+| --- | --- |
+| `blog` | Articles (with author, category, tags and cover image), Authors, Categories, Tags, Homepage, About, Global |
+| `ecommerce` | Products (with category and images), Categories, Reviews, Homepage, Global |
+| `portfolio` | Projects (with category, cover and gallery), Project categories, Skills, Testimonials, Homepage, About, Contact, Global |
+| `restaurant` | Menu items (with category and image), Menu categories, Reservations, Locations, Homepage, About, Global |
 
-## Usage
+For a site that matches no preset, the agent writes a template from your description, in the same format as the presets.
 
-### Using a Preset
+## What you get
 
-Pick from one of the built-in presets:
+- A Strapi 5 project (SQLite, TypeScript), created with `npx create-strapi@latest`.
+- A first admin user. Its password is generated for this project and kept in `.env` as `INITIAL_ADMIN_PASSWORD`. The agent never prints it.
+- `src/api/<name>/` for each content type: schema, controller, service and route.
+- `src/api/<name>/middlewares/default-populate.ts` for each content type with relations, images or components. The API returns those fields without a `populate` parameter. A request that sends its own `populate` gets what it asked for.
+- `src/components/` with the shared and site-specific components.
+- Seed content in `seed/data.json` and images in `seed/images/`, loaded by `src/template-seed.ts` from `bootstrap` in `src/index.ts`. A restart never duplicates content.
+- Public read access to the content the site shows. With a private API, the Public role stays closed and a read-only token is kept in `.env` as `STRAPI_API_TOKEN`.
 
-```
-/strapi-configuration <preset> <output-path>
-```
-
-| Preset | What You Get |
-|--------|-------------|
-| `blog` | Articles, Authors, Categories, Tags, Homepage, About, Global |
-| `ecommerce` | Products, Categories, Reviews, Homepage, Global |
-| `portfolio` | Projects, Skills, Testimonials, Homepage, About, Contact, Global |
-| `restaurant` | Menu Items, Categories, Reservations, Locations, Homepage, About, Global |
-
-### Using a Custom Description
-
-Don't see a preset that fits? Describe your project instead:
-
-```
-/strapi-configuration "online learning platform with courses, instructors, and student reviews" /tmp/my-lms
-```
-
-```
-/strapi-configuration "real estate listing site with properties, agents, and neighborhoods" /tmp/my-realty
-```
-
-The skill will design appropriate content types, components, and seed data based on your description. It can also save the result as a reusable template for next time.
-
-## What Gets Generated
-
-For each project, the skill creates:
-
-### Content Types
-Collection types and single types with full API structure:
-```
-src/api/<name>/
-├── content-types/<name>/schema.json    # Schema definition
-├── controllers/<name>.ts               # Core controller
-├── routes/<name>.ts                    # Core router (with middleware config)
-├── middlewares/default-populate.ts      # Auto-populate middleware
-└── services/<name>.ts                  # Core service
-```
-
-### Shared Components
-Reusable components like SEO metadata, media blocks, rich text, and social links:
-```
-src/components/
-├── shared/
-│   ├── seo.json
-│   ├── media.json
-│   ├── rich-text.json
-│   └── social-link.json
-└── <preset>/
-    └── <domain-specific>.json
-```
-
-### Route-Based Middleware
-Each content type gets a `default-populate` middleware that automatically populates relations and media fields on API responses — no `?populate=*` needed from the frontend.
-
-### Seed Script
-A `scripts/seed.ts` that:
-- Creates sample entries for every content type
-- Sets public permissions so the API works immediately
-- Only runs once (tracks first-run state)
-
-### Public API Access
-All content type endpoints are configured as publicly accessible, so you can start fetching data right away.
-
-## After Generation
+Then start it again any time:
 
 ```bash
-cd <output-path>
-npm run develop       # Start Strapi (creates admin on first run)
-npm run seed          # Populate with sample data
+cd my-blog
+npm run develop
 ```
-
-Then try the API:
 
 ```bash
-# Blog example
-curl http://localhost:1337/api/articles
-curl http://localhost:1337/api/articles/1
-
-# Restaurant example
-curl http://localhost:1337/api/menu-items
-curl http://localhost:1337/api/menu-categories
-
-# E-commerce example
-curl http://localhost:1337/api/products
-curl http://localhost:1337/api/categories
+curl -sg "http://localhost:1337/api/articles?filters[slug][\$eq]=getting-started-with-strapi"
 ```
 
-Relations and media are auto-populated thanks to the middleware — no query params needed.
+The article comes back with its author, category, tags, cover image and SEO component, with no `populate` in the URL.
 
-## Examples
+## The script
 
-### Create a blog
-```
-/strapi-configuration blog /tmp/my-blog
-```
-Gives you 3 sample articles, 2 authors, 3 categories, 3 tags, and configured pages (homepage, about, global settings).
+`scripts/strapi-config.mjs` does the parts that must be exact. The agent runs it; you can too.
 
-### Create an e-commerce store
-```
-/strapi-configuration ecommerce /tmp/my-store
-```
-Gives you 5 products with features, 3 categories, 4 reviews, and storefront pages with hero banners.
+| Command | What it does |
+| --- | --- |
+| `inspect <dir>` | Says what `<dir>` holds: nothing, a Strapi 5 project, a Strapi 4 project, or other files |
+| `apply <preset or file> <project> [--private]` | Checks a template, then writes it into a Strapi 5 project. Never overwrites a file that has other content |
+| `token create <project>` / `token delete <project>` | Creates or deletes a read-only API token in `.env` |
+| `port <project>` | Finds a free port from 1337 up and sets `PORT` in `.env` |
+| `wait <project>` | Waits until this project answers, or stops on an error in `strapi.log` |
+| `verify <project>` | Calls the REST API and checks the seeded content, relations, images and permissions |
 
-### Create a portfolio site
-```
-/strapi-configuration portfolio /tmp/my-portfolio
-```
-Gives you 4 projects with technology tags, 6 skills, 3 testimonials, and pages for homepage, about, contact.
+## Add your own preset
 
-### Create a restaurant website
-```
-/strapi-configuration restaurant /tmp/my-restaurant
-```
-Gives you 8 menu items with allergens and dietary flags, 4 menu categories, a location with opening hours, 3 sample reservations, and restaurant pages. The reservation endpoint also allows public `create` so customers can book via the API.
+Write a JSON file in `templates/` in the format described in `SKILL.md` ("Template format"). Check it against a new Strapi 5 project:
 
-### Create a custom project
-```
-/strapi-configuration "fitness app with workouts, exercises, and training plans" /tmp/my-fitness
-```
-The skill designs content types, relations, components, and seed data based on your description.
-
-## Adding Your Own Templates
-
-Create a JSON file in `templates/` following the structure of existing presets. See `SKILL.md` for the full template schema reference.
-
-```
-templates/my-template.json
+```bash
+node scripts/strapi-config.mjs apply templates/my-preset.json ./test-project
 ```
 
-Then use it:
-```
-/strapi-configuration my-template /tmp/my-project
-```
+`apply` lists every error it finds (a relation to a missing type, a field the seed sets that doesn't exist, a public relation the Public role can't read) before it writes anything.
+
+## What this skill does not do
+
+- Strapi 4 projects. It stops and points to `npx @strapi/upgrade major`.
+- Deploying, or creating anything on GitHub or Strapi Cloud, unless you ask.
+- Paid features (Releases, Content History, Review Workflows, Audit Logs, SSO). It says which plan each one needs and offers the free option when there is one. It never asks for or generates a license key.

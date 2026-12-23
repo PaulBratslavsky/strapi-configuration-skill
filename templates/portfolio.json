@@ -39,12 +39,16 @@
         "coverImage": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "gallery": {
           "type": "media",
           "multiple": true,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "projectUrl": {
           "type": "string"
@@ -123,17 +127,30 @@
         },
         "level": {
           "type": "enumeration",
-          "enum": ["beginner", "intermediate", "advanced", "expert"],
+          "enum": [
+            "beginner",
+            "intermediate",
+            "advanced",
+            "expert"
+          ],
           "required": true
         },
         "category": {
           "type": "enumeration",
-          "enum": ["frontend", "backend", "devops", "design", "other"]
+          "enum": [
+            "frontend",
+            "backend",
+            "devops",
+            "design",
+            "other"
+          ]
         },
         "icon": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "order": {
           "type": "integer",
@@ -172,7 +189,9 @@
         "avatar": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "rating": {
           "type": "integer",
@@ -236,12 +255,16 @@
         "avatar": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "resumeFile": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["files"]
+          "allowedTypes": [
+            "files"
+          ]
         },
         "socialLinks": {
           "type": "component",
@@ -323,7 +346,9 @@
         "favicon": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "defaultSeo": {
           "type": "component",
@@ -355,7 +380,9 @@
           "shareImage": {
             "type": "media",
             "multiple": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+              "images"
+            ]
           }
         }
       },
@@ -371,7 +398,11 @@
           "file": {
             "type": "media",
             "multiple": false,
-            "allowedTypes": ["images", "files", "videos"]
+            "allowedTypes": [
+              "images",
+              "files",
+              "videos"
+            ]
           }
         }
       },
@@ -400,7 +431,14 @@
         "attributes": {
           "platform": {
             "type": "enumeration",
-            "enum": ["github", "linkedin", "twitter", "dribbble", "behance", "website"]
+            "enum": [
+              "github",
+              "linkedin",
+              "twitter",
+              "dribbble",
+              "behance",
+              "website"
+            ]
           },
           "url": {
             "type": "string",
@@ -431,13 +469,26 @@
     "project": {
       "populate": {
         "coverImage": {
-          "fields": ["name", "alternativeText", "url", "formats"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url",
+            "formats"
+          ]
         },
         "gallery": {
-          "fields": ["name", "alternativeText", "url", "formats"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url",
+            "formats"
+          ]
         },
         "category": {
-          "fields": ["name", "slug"]
+          "fields": [
+            "name",
+            "slug"
+          ]
         },
         "technologies": {
           "populate": "*"
@@ -445,7 +496,12 @@
         "seo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         }
@@ -454,17 +510,30 @@
     "testimonial": {
       "populate": {
         "avatar": {
-          "fields": ["name", "alternativeText", "url", "formats"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url",
+            "formats"
+          ]
         }
       }
     },
     "about": {
       "populate": {
         "avatar": {
-          "fields": ["name", "alternativeText", "url", "formats"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url",
+            "formats"
+          ]
         },
         "resumeFile": {
-          "fields": ["name", "url"]
+          "fields": [
+            "name",
+            "url"
+          ]
         },
         "socialLinks": {
           "populate": "*"
@@ -472,7 +541,12 @@
         "seo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         }
@@ -483,7 +557,12 @@
         "seo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         }
@@ -497,7 +576,12 @@
         "seo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         }
@@ -506,12 +590,21 @@
     "global": {
       "populate": {
         "favicon": {
-          "fields": ["name", "alternativeText", "url"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url"
+          ]
         },
         "defaultSeo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         }
@@ -546,10 +639,31 @@
         "projectUrl": "https://example.com/ecommerce-demo",
         "repositoryUrl": "https://github.com/example/ecommerce-platform",
         "technologies": [
-          { "name": "React" },
-          { "name": "Node.js" },
-          { "name": "PostgreSQL" },
-          { "name": "Stripe" }
+          {
+            "name": "React"
+          },
+          {
+            "name": "Node.js"
+          },
+          {
+            "name": "PostgreSQL"
+          },
+          {
+            "name": "Stripe"
+          }
+        ],
+        "category": {
+          "slug": "web-development"
+        },
+        "coverImage": {
+          "file": "photo-1.png",
+          "alt": "Cover of E-Commerce Platform"
+        },
+        "gallery": [
+          {
+            "file": "photo-2.png",
+            "alt": "Screenshot of E-Commerce Platform"
+          }
         ]
       },
       {
@@ -561,10 +675,31 @@
         "projectUrl": "https://example.com/taskman-demo",
         "repositoryUrl": "https://github.com/example/task-management",
         "technologies": [
-          { "name": "Vue.js" },
-          { "name": "Express" },
-          { "name": "MongoDB" },
-          { "name": "Socket.io" }
+          {
+            "name": "Vue.js"
+          },
+          {
+            "name": "Express"
+          },
+          {
+            "name": "MongoDB"
+          },
+          {
+            "name": "Socket.io"
+          }
+        ],
+        "category": {
+          "slug": "web-development"
+        },
+        "coverImage": {
+          "file": "photo-2.png",
+          "alt": "Cover of Task Management App"
+        },
+        "gallery": [
+          {
+            "file": "photo-3.png",
+            "alt": "Screenshot of Task Management App"
+          }
         ]
       },
       {
@@ -576,9 +711,28 @@
         "projectUrl": "https://example.com/fitness-app",
         "repositoryUrl": "https://github.com/example/fitness-tracker",
         "technologies": [
-          { "name": "React Native" },
-          { "name": "TypeScript" },
-          { "name": "Firebase" }
+          {
+            "name": "React Native"
+          },
+          {
+            "name": "TypeScript"
+          },
+          {
+            "name": "Firebase"
+          }
+        ],
+        "category": {
+          "slug": "mobile-apps"
+        },
+        "coverImage": {
+          "file": "photo-3.png",
+          "alt": "Cover of Fitness Tracker Mobile App"
+        },
+        "gallery": [
+          {
+            "file": "photo-4.png",
+            "alt": "Screenshot of Fitness Tracker Mobile App"
+          }
         ]
       },
       {
@@ -590,9 +744,28 @@
         "projectUrl": "https://example.com/brand-case-study",
         "repositoryUrl": "",
         "technologies": [
-          { "name": "Figma" },
-          { "name": "Illustrator" },
-          { "name": "Storybook" }
+          {
+            "name": "Figma"
+          },
+          {
+            "name": "Illustrator"
+          },
+          {
+            "name": "Storybook"
+          }
+        ],
+        "category": {
+          "slug": "ui-ux-design"
+        },
+        "coverImage": {
+          "file": "photo-4.png",
+          "alt": "Cover of Brand Identity Redesign"
+        },
+        "gallery": [
+          {
+            "file": "photo-5.png",
+            "alt": "Screenshot of Brand Identity Redesign"
+          }
         ]
       }
     ],
@@ -640,21 +813,33 @@
         "authorRole": "Product Manager",
         "company": "TechCorp Inc.",
         "quote": "Working with this developer was an outstanding experience. They delivered a complex e-commerce platform on time and exceeded our expectations in terms of performance and code quality. Their ability to translate business requirements into elegant technical solutions is remarkable.",
-        "rating": 5
+        "rating": 5,
+        "avatar": {
+          "file": "avatar-1.png",
+          "alt": "Portrait of Sarah Chen"
+        }
       },
       {
         "authorName": "Marcus Johnson",
         "authorRole": "CTO",
         "company": "StartupHub",
         "quote": "An incredibly talented full-stack developer who brings both technical expertise and creative problem-solving to every project. The task management tool they built for our team has transformed how we work and collaborate daily.",
-        "rating": 5
+        "rating": 5,
+        "avatar": {
+          "file": "avatar-2.png",
+          "alt": "Portrait of Marcus Johnson"
+        }
       },
       {
         "authorName": "Emily Rodriguez",
         "authorRole": "Design Director",
         "company": "Creative Studio",
         "quote": "Their attention to detail in implementing our design system was impressive. They bridged the gap between design and development seamlessly, ensuring pixel-perfect results while maintaining excellent code architecture and accessibility standards.",
-        "rating": 4
+        "rating": 4,
+        "avatar": {
+          "file": "avatar-3.png",
+          "alt": "Portrait of Emily Rodriguez"
+        }
       }
     ],
     "homepage": [
@@ -667,7 +852,11 @@
     "about": [
       {
         "title": "About Me",
-        "bio": "## My Journey\n\nI started my career as a self-taught developer, driven by curiosity and a desire to build things that matter. Over the past 5 years, I have worked with startups and established companies alike, helping them bring their digital visions to life.\n\n### Background\n\nMy journey into tech began with tinkering on small websites and gradually evolved into building complex, production-grade applications. I hold a degree in Computer Science and have continued to grow through hands-on project work, open-source contributions, and continuous learning.\n\n### Philosophy\n\nI believe the best software is built at the intersection of solid engineering and thoughtful design. I strive to write code that is not only functional but also readable, testable, and maintainable. Every line of code should serve a purpose.\n\n### Beyond Code\n\nWhen I am not coding, you can find me hiking, reading about emerging technologies, or contributing to open-source projects. I am also an avid photographer and enjoy capturing landscapes during my travels."
+        "bio": "## My Journey\n\nI started my career as a self-taught developer, driven by curiosity and a desire to build things that matter. Over the past 5 years, I have worked with startups and established companies alike, helping them bring their digital visions to life.\n\n### Background\n\nMy journey into tech began with tinkering on small websites and gradually evolved into building complex, production-grade applications. I hold a degree in Computer Science and have continued to grow through hands-on project work, open-source contributions, and continuous learning.\n\n### Philosophy\n\nI believe the best software is built at the intersection of solid engineering and thoughtful design. I strive to write code that is not only functional but also readable, testable, and maintainable. Every line of code should serve a purpose.\n\n### Beyond Code\n\nWhen I am not coding, you can find me hiking, reading about emerging technologies, or contributing to open-source projects. I am also an avid photographer and enjoy capturing landscapes during my travels.",
+        "avatar": {
+          "file": "avatar-1.png",
+          "alt": "Portrait"
+        }
       }
     ],
     "contact": [
@@ -700,18 +889,42 @@
     "global": [
       {
         "siteName": "My Portfolio",
-        "siteDescription": "A personal portfolio showcasing projects, skills, and professional experience in web development, mobile apps, and UI/UX design."
+        "siteDescription": "A personal portfolio showcasing projects, skills, and professional experience in web development, mobile apps, and UI/UX design.",
+        "favicon": {
+          "file": "logo.png",
+          "alt": "Site logo"
+        }
       }
     ]
   },
   "publicPermissions": {
-    "project": ["find", "findOne"],
-    "project-category": ["find", "findOne"],
-    "skill": ["find", "findOne"],
-    "testimonial": ["find", "findOne"],
-    "homepage": ["find"],
-    "about": ["find"],
-    "contact": ["find"],
-    "global": ["find"]
+    "project": [
+      "find",
+      "findOne"
+    ],
+    "project-category": [
+      "find",
+      "findOne"
+    ],
+    "skill": [
+      "find",
+      "findOne"
+    ],
+    "testimonial": [
+      "find",
+      "findOne"
+    ],
+    "homepage": [
+      "find"
+    ],
+    "about": [
+      "find"
+    ],
+    "contact": [
+      "find"
+    ],
+    "global": [
+      "find"
+    ]
   }
 }
