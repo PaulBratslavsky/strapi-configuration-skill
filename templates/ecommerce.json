@@ -50,7 +50,9 @@
         "images": {
           "type": "media",
           "multiple": true,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "category": {
           "type": "relation",
@@ -104,7 +106,9 @@
         "image": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "products": {
           "type": "relation",
@@ -143,7 +147,8 @@
           "required": true
         },
         "authorEmail": {
-          "type": "email"
+          "type": "email",
+          "private": true
         },
         "product": {
           "type": "relation",
@@ -216,7 +221,9 @@
         "logo": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "defaultSeo": {
           "type": "component",
@@ -253,7 +260,9 @@
           "shareImage": {
             "type": "media",
             "multiple": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+              "images"
+            ]
           }
         }
       },
@@ -269,7 +278,11 @@
           "file": {
             "type": "media",
             "multiple": false,
-            "allowedTypes": ["images", "files", "videos"]
+            "allowedTypes": [
+              "images",
+              "files",
+              "videos"
+            ]
           }
         }
       },
@@ -298,7 +311,14 @@
         "attributes": {
           "platform": {
             "type": "enumeration",
-            "enum": ["facebook", "twitter", "instagram", "linkedin", "youtube", "tiktok"]
+            "enum": [
+              "facebook",
+              "twitter",
+              "instagram",
+              "linkedin",
+              "youtube",
+              "tiktok"
+            ]
           },
           "url": {
             "type": "string",
@@ -350,7 +370,9 @@
           "backgroundImage": {
             "type": "media",
             "multiple": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+              "images"
+            ]
           }
         }
       },
@@ -377,18 +399,35 @@
     "product": {
       "populate": {
         "images": {
-          "fields": ["name", "alternativeText", "url", "formats"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url",
+            "formats"
+          ]
         },
         "category": {
-          "fields": ["name", "slug"]
+          "fields": [
+            "name",
+            "slug"
+          ]
         },
         "reviews": {
-          "fields": ["rating", "comment", "authorName"]
+          "fields": [
+            "rating",
+            "comment",
+            "authorName"
+          ]
         },
         "seo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         },
@@ -400,10 +439,20 @@
     "category": {
       "populate": {
         "image": {
-          "fields": ["name", "alternativeText", "url", "formats"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url",
+            "formats"
+          ]
         },
         "products": {
-          "fields": ["name", "slug", "price", "shortDescription"]
+          "fields": [
+            "name",
+            "slug",
+            "price",
+            "shortDescription"
+          ]
         }
       }
     },
@@ -412,7 +461,12 @@
         "heroBanner": {
           "populate": {
             "backgroundImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         },
@@ -422,7 +476,12 @@
         "seo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         }
@@ -431,12 +490,21 @@
     "global": {
       "populate": {
         "logo": {
-          "fields": ["name", "alternativeText", "url"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url"
+          ]
         },
         "defaultSeo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         },
@@ -451,17 +519,29 @@
       {
         "name": "Electronics",
         "slug": "electronics",
-        "description": "Discover the latest in consumer electronics, from smart devices and wearables to audio equipment and accessories."
+        "description": "Discover the latest in consumer electronics, from smart devices and wearables to audio equipment and accessories.",
+        "image": {
+          "file": "photo-4.png",
+          "alt": "Electronics category"
+        }
       },
       {
         "name": "Clothing",
         "slug": "clothing",
-        "description": "Browse our curated collection of stylish and comfortable clothing for every occasion, from casual wear to formal attire."
+        "description": "Browse our curated collection of stylish and comfortable clothing for every occasion, from casual wear to formal attire.",
+        "image": {
+          "file": "photo-5.png",
+          "alt": "Clothing category"
+        }
       },
       {
         "name": "Home & Garden",
         "slug": "home-garden",
-        "description": "Transform your living space with our selection of home decor, furniture, kitchen essentials, and garden supplies."
+        "description": "Transform your living space with our selection of home decor, furniture, kitchen essentials, and garden supplies.",
+        "image": {
+          "file": "photo-6.png",
+          "alt": "Home & Garden category"
+        }
       }
     ],
     "product": [
@@ -487,6 +567,15 @@
             "title": "Multipoint Connection",
             "description": "Seamlessly switch between two connected devices without the hassle of re-pairing."
           }
+        ],
+        "category": {
+          "slug": "electronics"
+        },
+        "images": [
+          {
+            "file": "photo-1.png",
+            "alt": "Photo of Wireless Noise-Cancelling Headphones"
+          }
         ]
       },
       {
@@ -507,6 +596,15 @@
             "title": "Pre-Shrunk Fabric",
             "description": "Garment-washed to minimize shrinkage so your shirt maintains its perfect fit after every wash."
           }
+        ],
+        "category": {
+          "slug": "clothing"
+        },
+        "images": [
+          {
+            "file": "photo-2.png",
+            "alt": "Photo of Organic Cotton Classic T-Shirt"
+          }
         ]
       },
       {
@@ -514,8 +612,8 @@
         "slug": "smart-home-security-camera",
         "description": "## Peace of Mind, Anytime\n\nKeep an eye on your home from anywhere in the world with our smart security camera. Featuring 2K resolution, night vision, and intelligent motion detection, this camera delivers reliable home monitoring around the clock.\n\n### What's Included\n- Security camera unit\n- Magnetic mounting bracket\n- USB-C power cable and adapter\n- Quick start guide",
         "shortDescription": "2K resolution smart security camera with night vision, two-way audio, and AI-powered motion detection. Monitor your home from anywhere.",
-        "price": 129.00,
-        "compareAtPrice": 179.00,
+        "price": 129.0,
+        "compareAtPrice": 179.0,
         "sku": "ELEC-SC-002",
         "inStock": true,
         "features": [
@@ -531,6 +629,15 @@
             "title": "Two-Way Audio",
             "description": "Built-in speaker and microphone let you communicate with visitors or deter intruders directly from your phone."
           }
+        ],
+        "category": {
+          "slug": "electronics"
+        },
+        "images": [
+          {
+            "file": "photo-3.png",
+            "alt": "Photo of Smart Home Security Camera"
+          }
         ]
       },
       {
@@ -538,8 +645,8 @@
         "slug": "handcrafted-ceramic-planter-set",
         "description": "## Bring Nature Indoors\n\nElevate your indoor garden with this set of three handcrafted ceramic planters. Each piece is individually shaped and glazed by skilled artisans, making every set truly unique. The minimalist design complements any interior style.\n\n### Set Includes\n- Small planter (4 inch diameter)\n- Medium planter (6 inch diameter)\n- Large planter (8 inch diameter)\n- Matching bamboo saucers for each size",
         "shortDescription": "Set of three handcrafted ceramic planters with bamboo saucers. Each piece is uniquely shaped and glazed by skilled artisans.",
-        "price": 64.50,
-        "compareAtPrice": 85.00,
+        "price": 64.5,
+        "compareAtPrice": 85.0,
         "sku": "HOME-PL-001",
         "inStock": true,
         "features": [
@@ -551,6 +658,15 @@
             "title": "Drainage System",
             "description": "Built-in drainage holes paired with bamboo saucers protect your surfaces while keeping your plants healthy."
           }
+        ],
+        "category": {
+          "slug": "home-garden"
+        },
+        "images": [
+          {
+            "file": "photo-4.png",
+            "alt": "Photo of Handcrafted Ceramic Planter Set"
+          }
         ]
       },
       {
@@ -558,8 +674,8 @@
         "slug": "merino-wool-quarter-zip-pullover",
         "description": "## Versatile Layering Piece\n\nThis quarter-zip pullover is knit from ultrafine 18.5-micron merino wool, offering exceptional softness without the itch. Naturally temperature-regulating and odor-resistant, it transitions effortlessly from the office to the trail.\n\n### Care Instructions\n- Machine washable on gentle cycle\n- Lay flat to dry\n- Do not bleach or tumble dry",
         "shortDescription": "Ultrafine merino wool quarter-zip pullover that is naturally temperature-regulating, odor-resistant, and machine washable.",
-        "price": 119.00,
-        "compareAtPrice": 145.00,
+        "price": 119.0,
+        "compareAtPrice": 145.0,
         "sku": "CLTH-QZ-002",
         "inStock": false,
         "features": [
@@ -575,6 +691,15 @@
             "title": "Odor Resistant",
             "description": "The natural antimicrobial properties of merino wool resist odor buildup, so you can wear it multiple times between washes."
           }
+        ],
+        "category": {
+          "slug": "clothing"
+        },
+        "images": [
+          {
+            "file": "photo-5.png",
+            "alt": "Photo of Merino Wool Quarter-Zip Pullover"
+          }
         ]
       }
     ],
@@ -583,25 +708,37 @@
         "rating": 5,
         "comment": "These headphones are absolutely incredible. The noise cancellation is on another level -- I can't hear a thing when they're on. Battery life easily lasts my entire work week. Best audio purchase I've ever made.",
         "authorName": "Sarah Mitchell",
-        "authorEmail": "sarah.m@example.com"
+        "authorEmail": "sarah.m@example.com",
+        "product": {
+          "slug": "wireless-noise-cancelling-headphones"
+        }
       },
       {
         "rating": 4,
         "comment": "Really solid headphones for the price. Sound quality is excellent and the comfort is great for long listening sessions. Took one star off because the carrying case feels a bit cheap compared to the headphones themselves.",
         "authorName": "James Chen",
-        "authorEmail": "j.chen@example.com"
+        "authorEmail": "j.chen@example.com",
+        "product": {
+          "slug": "wireless-noise-cancelling-headphones"
+        }
       },
       {
         "rating": 5,
         "comment": "The ceramic planters are gorgeous in person. The photos don't do justice to the quality of the glaze work. I bought a second set for my sister and she loved them too.",
         "authorName": "Maria Gonzalez",
-        "authorEmail": "maria.g@example.com"
+        "authorEmail": "maria.g@example.com",
+        "product": {
+          "slug": "handcrafted-ceramic-planter-set"
+        }
       },
       {
         "rating": 3,
         "comment": "The security camera works well during the day but the night vision could be better in very dark conditions. The app is intuitive though, and setup only took about five minutes. Good value for the sale price.",
         "authorName": "David Park",
-        "authorEmail": "d.park@example.com"
+        "authorEmail": "d.park@example.com",
+        "product": {
+          "slug": "smart-home-security-camera"
+        }
       }
     ],
     "homepage": [
@@ -612,7 +749,11 @@
           "title": "Summer Collection 2025",
           "subtitle": "Up to 40% off on selected items. Refresh your wardrobe and your home with our latest arrivals.",
           "ctaText": "Shop Now",
-          "ctaLink": "/products"
+          "ctaLink": "/products",
+          "backgroundImage": {
+            "file": "photo-6.png",
+            "alt": "Summer collection banner"
+          }
         },
         "featuredSection": {
           "title": "Staff Picks",
@@ -649,15 +790,32 @@
             "platform": "linkedin",
             "url": "https://linkedin.com/company/mystrapistore"
           }
-        ]
+        ],
+        "logo": {
+          "file": "logo.png",
+          "alt": "Store logo"
+        }
       }
     ]
   },
   "publicPermissions": {
-    "product": ["find", "findOne"],
-    "category": ["find", "findOne"],
-    "review": ["find", "findOne"],
-    "homepage": ["find"],
-    "global": ["find"]
+    "product": [
+      "find",
+      "findOne"
+    ],
+    "category": [
+      "find",
+      "findOne"
+    ],
+    "review": [
+      "find",
+      "findOne"
+    ],
+    "homepage": [
+      "find"
+    ],
+    "global": [
+      "find"
+    ]
   }
 }

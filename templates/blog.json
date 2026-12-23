@@ -35,7 +35,9 @@
         "cover": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "author": {
           "type": "relation",
@@ -81,7 +83,8 @@
           "required": true
         },
         "email": {
-          "type": "email"
+          "type": "email",
+          "private": true
         },
         "bio": {
           "type": "text",
@@ -90,7 +93,9 @@
         "avatar": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "articles": {
           "type": "relation",
@@ -257,7 +262,9 @@
         "favicon": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "defaultSeo": {
           "type": "component",
@@ -289,7 +296,9 @@
           "shareImage": {
             "type": "media",
             "multiple": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+              "images"
+            ]
           }
         }
       },
@@ -305,7 +314,11 @@
           "file": {
             "type": "media",
             "multiple": false,
-            "allowedTypes": ["images", "files", "videos"]
+            "allowedTypes": [
+              "images",
+              "files",
+              "videos"
+            ]
           }
         }
       },
@@ -363,7 +376,9 @@
           "backgroundImage": {
             "type": "media",
             "multiple": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+              "images"
+            ]
           }
         }
       }
@@ -373,26 +388,50 @@
     "article": {
       "populate": {
         "cover": {
-          "fields": ["name", "alternativeText", "url", "formats"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url",
+            "formats"
+          ]
         },
         "author": {
-          "fields": ["name", "bio"],
+          "fields": [
+            "name",
+            "bio"
+          ],
           "populate": {
             "avatar": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         },
         "category": {
-          "fields": ["name", "slug"]
+          "fields": [
+            "name",
+            "slug"
+          ]
         },
         "tags": {
-          "fields": ["name", "slug"]
+          "fields": [
+            "name",
+            "slug"
+          ]
         },
         "seo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         }
@@ -403,14 +442,24 @@
         "hero": {
           "populate": {
             "backgroundImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         },
         "seo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         }
@@ -424,7 +473,12 @@
         "seo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         }
@@ -433,12 +487,21 @@
     "global": {
       "populate": {
         "favicon": {
-          "fields": ["name", "alternativeText", "url"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url"
+          ]
         },
         "defaultSeo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         }
@@ -446,7 +509,6 @@
     }
   },
   "seedData": {
-    "_note": "Seed data includes only text-based fields. Media fields and relation fields are omitted because media requires file uploads and relations require a two-pass approach (create entries first, then link them via the admin panel or a custom seed script).",
     "category": [
       {
         "name": "Technology",
@@ -482,12 +544,20 @@
       {
         "name": "Sarah Chen",
         "email": "sarah.chen@example.com",
-        "bio": "Full-stack developer and open-source enthusiast. Sarah writes about web technologies, developer tools, and the future of software engineering. When she's not coding, you'll find her hiking Pacific Northwest trails."
+        "bio": "Full-stack developer and open-source enthusiast. Sarah writes about web technologies, developer tools, and the future of software engineering. When she's not coding, you'll find her hiking Pacific Northwest trails.",
+        "avatar": {
+          "file": "avatar-1.png",
+          "alt": "Portrait of Sarah Chen"
+        }
       },
       {
         "name": "Marcus Rivera",
         "email": "marcus.rivera@example.com",
-        "bio": "Travel writer and photographer with a passion for uncovering hidden gems. Marcus has visited over 40 countries and believes every journey starts with a good story. He covers travel, culture, and lifestyle topics."
+        "bio": "Travel writer and photographer with a passion for uncovering hidden gems. Marcus has visited over 40 countries and believes every journey starts with a good story. He covers travel, culture, and lifestyle topics.",
+        "avatar": {
+          "file": "avatar-2.png",
+          "alt": "Portrait of Marcus Rivera"
+        }
       }
     ],
     "article": [
@@ -499,7 +569,25 @@
         "seo": {
           "metaTitle": "Getting Started with Strapi - A Beginner's Guide",
           "metaDescription": "A comprehensive beginner's guide to setting up Strapi, creating content types, and building your first headless CMS project."
-        }
+        },
+        "cover": {
+          "file": "photo-1.png",
+          "alt": "Cover image for Getting Started with Strapi: A Beginner's Guide"
+        },
+        "author": {
+          "name": "Sarah Chen"
+        },
+        "category": {
+          "slug": "technology"
+        },
+        "tags": [
+          {
+            "slug": "getting-started"
+          },
+          {
+            "slug": "deep-dive"
+          }
+        ]
       },
       {
         "title": "10 Productivity Tips for Remote Developers",
@@ -509,7 +597,22 @@
         "seo": {
           "metaTitle": "10 Productivity Tips for Remote Developers",
           "metaDescription": "Discover practical strategies for staying focused, organized, and productive while working remotely as a software developer."
-        }
+        },
+        "cover": {
+          "file": "photo-2.png",
+          "alt": "Cover image for 10 Productivity Tips for Remote Developers"
+        },
+        "author": {
+          "name": "Sarah Chen"
+        },
+        "category": {
+          "slug": "lifestyle"
+        },
+        "tags": [
+          {
+            "slug": "tips-and-tricks"
+          }
+        ]
       },
       {
         "title": "Exploring the Hidden Beaches of Portugal's Algarve Coast",
@@ -519,7 +622,22 @@
         "seo": {
           "metaTitle": "Hidden Beaches of Portugal's Algarve Coast",
           "metaDescription": "Discover the lesser-known coves, sea caves, and pristine beaches along Portugal's stunning Algarve coastline with this insider's guide."
-        }
+        },
+        "cover": {
+          "file": "photo-3.png",
+          "alt": "Cover image for Exploring the Hidden Beaches of Portugal's Algarve Coast"
+        },
+        "author": {
+          "name": "Marcus Rivera"
+        },
+        "category": {
+          "slug": "travel"
+        },
+        "tags": [
+          {
+            "slug": "deep-dive"
+          }
+        ]
       }
     ],
     "homepage": [
@@ -528,7 +646,11 @@
         "description": "Explore articles on technology, lifestyle, and travel written by passionate creators.",
         "hero": {
           "title": "Stories Worth Reading",
-          "subtitle": "Thoughtful articles on technology, lifestyle, and travel from writers who care about their craft."
+          "subtitle": "Thoughtful articles on technology, lifestyle, and travel from writers who care about their craft.",
+          "backgroundImage": {
+            "file": "photo-4.png",
+            "alt": "Homepage hero background"
+          }
         },
         "seo": {
           "metaTitle": "Our Blog - Stories Worth Reading",
@@ -565,17 +687,39 @@
         "defaultSeo": {
           "metaTitle": "My Blog - Technology, Lifestyle & Travel",
           "metaDescription": "A modern blog featuring in-depth articles on technology, lifestyle, and travel. Discover stories worth reading from passionate writers."
+        },
+        "favicon": {
+          "file": "logo.png",
+          "alt": "Site logo"
         }
       }
     ]
   },
   "publicPermissions": {
-    "article": ["find", "findOne"],
-    "author": ["find", "findOne"],
-    "category": ["find", "findOne"],
-    "tag": ["find", "findOne"],
-    "homepage": ["find"],
-    "about": ["find"],
-    "global": ["find"]
+    "article": [
+      "find",
+      "findOne"
+    ],
+    "author": [
+      "find",
+      "findOne"
+    ],
+    "category": [
+      "find",
+      "findOne"
+    ],
+    "tag": [
+      "find",
+      "findOne"
+    ],
+    "homepage": [
+      "find"
+    ],
+    "about": [
+      "find"
+    ],
+    "global": [
+      "find"
+    ]
   }
 }

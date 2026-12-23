@@ -36,7 +36,9 @@
         "image": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "category": {
           "type": "relation",
@@ -63,7 +65,12 @@
         },
         "spiceLevel": {
           "type": "enumeration",
-          "enum": ["mild", "medium", "hot", "extra-hot"]
+          "enum": [
+            "mild",
+            "medium",
+            "hot",
+            "extra-hot"
+          ]
         },
         "featured": {
           "type": "boolean",
@@ -99,7 +106,9 @@
         "image": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "order": {
           "type": "integer",
@@ -158,7 +167,12 @@
         },
         "status": {
           "type": "enumeration",
-          "enum": ["pending", "confirmed", "cancelled", "completed"],
+          "enum": [
+            "pending",
+            "confirmed",
+            "cancelled",
+            "completed"
+          ],
           "default": "pending"
         }
       }
@@ -194,7 +208,9 @@
         "image": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "mapUrl": {
           "type": "string"
@@ -230,7 +246,9 @@
         "heroImage": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "aboutSnippet": {
           "type": "text",
@@ -301,7 +319,9 @@
         "logo": {
           "type": "media",
           "multiple": false,
-          "allowedTypes": ["images"]
+          "allowedTypes": [
+            "images"
+          ]
         },
         "defaultSeo": {
           "type": "component",
@@ -338,7 +358,9 @@
           "shareImage": {
             "type": "media",
             "multiple": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+              "images"
+            ]
           }
         }
       },
@@ -354,7 +376,11 @@
           "file": {
             "type": "media",
             "multiple": false,
-            "allowedTypes": ["images", "files", "videos"]
+            "allowedTypes": [
+              "images",
+              "files",
+              "videos"
+            ]
           }
         }
       },
@@ -383,7 +409,14 @@
         "attributes": {
           "platform": {
             "type": "enumeration",
-            "enum": ["facebook", "instagram", "twitter", "yelp", "tripadvisor", "google"]
+            "enum": [
+              "facebook",
+              "instagram",
+              "twitter",
+              "yelp",
+              "tripadvisor",
+              "google"
+            ]
           },
           "url": {
             "type": "string",
@@ -419,7 +452,15 @@
         "attributes": {
           "day": {
             "type": "enumeration",
-            "enum": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+            "enum": [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday",
+              "sunday"
+            ],
             "required": true
           },
           "openTime": {
@@ -458,7 +499,9 @@
           "photo": {
             "type": "media",
             "multiple": false,
-            "allowedTypes": ["images"]
+            "allowedTypes": [
+              "images"
+            ]
           }
         }
       }
@@ -468,10 +511,18 @@
     "menu-item": {
       "populate": {
         "image": {
-          "fields": ["name", "alternativeText", "url", "formats"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url",
+            "formats"
+          ]
         },
         "category": {
-          "fields": ["name", "slug"]
+          "fields": [
+            "name",
+            "slug"
+          ]
         },
         "allergens": {
           "populate": "*"
@@ -481,17 +532,37 @@
     "menu-category": {
       "populate": {
         "image": {
-          "fields": ["name", "alternativeText", "url", "formats"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url",
+            "formats"
+          ]
         },
         "items": {
-          "fields": ["name", "slug", "price", "description", "isVegetarian", "isVegan", "isGlutenFree", "spiceLevel", "featured"]
+          "fields": [
+            "name",
+            "slug",
+            "price",
+            "description",
+            "isVegetarian",
+            "isVegan",
+            "isGlutenFree",
+            "spiceLevel",
+            "featured"
+          ]
         }
       }
     },
     "location": {
       "populate": {
         "image": {
-          "fields": ["name", "alternativeText", "url", "formats"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url",
+            "formats"
+          ]
         },
         "openingHours": {
           "populate": "*"
@@ -501,12 +572,22 @@
     "homepage": {
       "populate": {
         "heroImage": {
-          "fields": ["name", "alternativeText", "url", "formats"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url",
+            "formats"
+          ]
         },
         "seo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         }
@@ -517,14 +598,24 @@
         "teamMembers": {
           "populate": {
             "photo": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         },
         "seo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         }
@@ -533,12 +624,21 @@
     "global": {
       "populate": {
         "logo": {
-          "fields": ["name", "alternativeText", "url"]
+          "fields": [
+            "name",
+            "alternativeText",
+            "url"
+          ]
         },
         "defaultSeo": {
           "populate": {
             "shareImage": {
-              "fields": ["name", "alternativeText", "url", "formats"]
+              "fields": [
+                "name",
+                "alternativeText",
+                "url",
+                "formats"
+              ]
             }
           }
         },
@@ -554,25 +654,41 @@
         "name": "Appetizers",
         "slug": "appetizers",
         "description": "Start your meal with our selection of freshly prepared appetizers and small plates.",
-        "order": 1
+        "order": 1,
+        "image": {
+          "file": "photo-1.png",
+          "alt": "Appetizers"
+        }
       },
       {
         "name": "Main Courses",
         "slug": "main-courses",
         "description": "Hearty entrees crafted with locally sourced ingredients and bold flavors.",
-        "order": 2
+        "order": 2,
+        "image": {
+          "file": "photo-2.png",
+          "alt": "Main Courses"
+        }
       },
       {
         "name": "Desserts",
         "slug": "desserts",
         "description": "Indulge in our handcrafted desserts made fresh daily by our pastry chef.",
-        "order": 3
+        "order": 3,
+        "image": {
+          "file": "photo-3.png",
+          "alt": "Desserts"
+        }
       },
       {
         "name": "Beverages",
         "slug": "beverages",
         "description": "Refreshing drinks, craft cocktails, and a curated wine list.",
-        "order": 4
+        "order": 4,
+        "image": {
+          "file": "photo-4.png",
+          "alt": "Beverages"
+        }
       }
     ],
     "menu-item": [
@@ -587,24 +703,46 @@
         "spiceLevel": "mild",
         "featured": true,
         "allergens": [
-          { "name": "shellfish" },
-          { "name": "gluten" }
-        ]
+          {
+            "name": "shellfish"
+          },
+          {
+            "name": "gluten"
+          }
+        ],
+        "category": {
+          "slug": "appetizers"
+        },
+        "image": {
+          "file": "photo-1.png",
+          "alt": "Photo of Crispy Calamari"
+        }
       },
       {
         "name": "Roasted Beet Salad",
         "slug": "roasted-beet-salad",
         "description": "Golden and red beets with arugula, candied walnuts, goat cheese, and balsamic vinaigrette.",
-        "price": 11.50,
+        "price": 11.5,
         "isVegetarian": true,
         "isVegan": false,
         "isGlutenFree": true,
         "spiceLevel": "mild",
         "featured": false,
         "allergens": [
-          { "name": "dairy" },
-          { "name": "nuts" }
-        ]
+          {
+            "name": "dairy"
+          },
+          {
+            "name": "nuts"
+          }
+        ],
+        "category": {
+          "slug": "appetizers"
+        },
+        "image": {
+          "file": "photo-2.png",
+          "alt": "Photo of Roasted Beet Salad"
+        }
       },
       {
         "name": "Grilled Salmon",
@@ -617,36 +755,63 @@
         "spiceLevel": "mild",
         "featured": true,
         "allergens": [
-          { "name": "fish" }
-        ]
+          {
+            "name": "fish"
+          }
+        ],
+        "category": {
+          "slug": "main-courses"
+        },
+        "image": {
+          "file": "photo-3.png",
+          "alt": "Photo of Grilled Salmon"
+        }
       },
       {
         "name": "Spicy Thai Basil Chicken",
         "slug": "spicy-thai-basil-chicken",
         "description": "Wok-fired chicken thighs with Thai basil, chili peppers, garlic, and jasmine rice.",
-        "price": 19.50,
+        "price": 19.5,
         "isVegetarian": false,
         "isVegan": false,
         "isGlutenFree": true,
         "spiceLevel": "hot",
         "featured": false,
         "allergens": [
-          { "name": "soy" }
-        ]
+          {
+            "name": "soy"
+          }
+        ],
+        "category": {
+          "slug": "main-courses"
+        },
+        "image": {
+          "file": "photo-4.png",
+          "alt": "Photo of Spicy Thai Basil Chicken"
+        }
       },
       {
         "name": "Wild Mushroom Risotto",
         "slug": "wild-mushroom-risotto",
         "description": "Creamy arborio rice with a medley of wild mushrooms, truffle oil, and shaved Parmigiano-Reggiano.",
-        "price": 22.00,
+        "price": 22.0,
         "isVegetarian": true,
         "isVegan": false,
         "isGlutenFree": true,
         "spiceLevel": "mild",
         "featured": true,
         "allergens": [
-          { "name": "dairy" }
-        ]
+          {
+            "name": "dairy"
+          }
+        ],
+        "category": {
+          "slug": "main-courses"
+        },
+        "image": {
+          "file": "photo-5.png",
+          "alt": "Photo of Wild Mushroom Risotto"
+        }
       },
       {
         "name": "Chocolate Lava Cake",
@@ -659,34 +824,61 @@
         "spiceLevel": "mild",
         "featured": true,
         "allergens": [
-          { "name": "dairy" },
-          { "name": "gluten" },
-          { "name": "eggs" }
-        ]
+          {
+            "name": "dairy"
+          },
+          {
+            "name": "gluten"
+          },
+          {
+            "name": "eggs"
+          }
+        ],
+        "category": {
+          "slug": "desserts"
+        },
+        "image": {
+          "file": "photo-6.png",
+          "alt": "Photo of Chocolate Lava Cake"
+        }
       },
       {
         "name": "Mango Sorbet Trio",
         "slug": "mango-sorbet-trio",
         "description": "Three scoops of house-made sorbet: mango, passion fruit, and raspberry, garnished with fresh mint.",
-        "price": 8.50,
+        "price": 8.5,
         "isVegetarian": true,
         "isVegan": true,
         "isGlutenFree": true,
         "spiceLevel": "mild",
         "featured": false,
-        "allergens": []
+        "allergens": [],
+        "category": {
+          "slug": "desserts"
+        },
+        "image": {
+          "file": "photo-1.png",
+          "alt": "Photo of Mango Sorbet Trio"
+        }
       },
       {
         "name": "Sparkling Lavender Lemonade",
         "slug": "sparkling-lavender-lemonade",
         "description": "Fresh-squeezed lemonade infused with lavender syrup and sparkling water, served over ice.",
-        "price": 6.50,
+        "price": 6.5,
         "isVegetarian": true,
         "isVegan": true,
         "isGlutenFree": true,
         "spiceLevel": "mild",
         "featured": false,
-        "allergens": []
+        "allergens": [],
+        "category": {
+          "slug": "beverages"
+        },
+        "image": {
+          "file": "photo-2.png",
+          "alt": "Photo of Sparkling Lavender Lemonade"
+        }
       }
     ],
     "location": [
@@ -697,14 +889,53 @@
         "email": "downtown@therestaurant.com",
         "mapUrl": "https://maps.google.com/?q=742+Evergreen+Terrace+Springfield+IL",
         "openingHours": [
-          { "day": "monday", "openTime": "11:00", "closeTime": "22:00", "isClosed": false },
-          { "day": "tuesday", "openTime": "11:00", "closeTime": "22:00", "isClosed": false },
-          { "day": "wednesday", "openTime": "11:00", "closeTime": "22:00", "isClosed": false },
-          { "day": "thursday", "openTime": "11:00", "closeTime": "22:00", "isClosed": false },
-          { "day": "friday", "openTime": "11:00", "closeTime": "23:00", "isClosed": false },
-          { "day": "saturday", "openTime": "10:00", "closeTime": "23:00", "isClosed": false },
-          { "day": "sunday", "openTime": "10:00", "closeTime": "21:00", "isClosed": false }
-        ]
+          {
+            "day": "monday",
+            "openTime": "11:00",
+            "closeTime": "22:00",
+            "isClosed": false
+          },
+          {
+            "day": "tuesday",
+            "openTime": "11:00",
+            "closeTime": "22:00",
+            "isClosed": false
+          },
+          {
+            "day": "wednesday",
+            "openTime": "11:00",
+            "closeTime": "22:00",
+            "isClosed": false
+          },
+          {
+            "day": "thursday",
+            "openTime": "11:00",
+            "closeTime": "22:00",
+            "isClosed": false
+          },
+          {
+            "day": "friday",
+            "openTime": "11:00",
+            "closeTime": "23:00",
+            "isClosed": false
+          },
+          {
+            "day": "saturday",
+            "openTime": "10:00",
+            "closeTime": "23:00",
+            "isClosed": false
+          },
+          {
+            "day": "sunday",
+            "openTime": "10:00",
+            "closeTime": "21:00",
+            "isClosed": false
+          }
+        ],
+        "image": {
+          "file": "photo-5.png",
+          "alt": "The Downtown Flagship dining room"
+        }
       }
     ],
     "reservation": [
@@ -743,7 +974,11 @@
       {
         "heroTitle": "A Culinary Experience Like No Other",
         "heroSubtitle": "Fresh, locally sourced ingredients meet bold, inventive flavors. Join us for an unforgettable dining experience in the heart of downtown.",
-        "aboutSnippet": "For over a decade, our chefs have been crafting dishes that celebrate seasonal ingredients and global culinary traditions. Every plate tells a story of passion, quality, and creativity."
+        "aboutSnippet": "For over a decade, our chefs have been crafting dishes that celebrate seasonal ingredients and global culinary traditions. Every plate tells a story of passion, quality, and creativity.",
+        "heroImage": {
+          "file": "photo-6.png",
+          "alt": "Dining room"
+        }
       }
     ],
     "about": [
@@ -754,12 +989,20 @@
           {
             "name": "Elena Martinez",
             "role": "Executive Chef",
-            "bio": "Chef Elena trained at the Culinary Institute of America and spent five years in Michelin-starred kitchens in Barcelona and New York before founding The Restaurant. Her cooking style blends Mediterranean techniques with locally foraged ingredients."
+            "bio": "Chef Elena trained at the Culinary Institute of America and spent five years in Michelin-starred kitchens in Barcelona and New York before founding The Restaurant. Her cooking style blends Mediterranean techniques with locally foraged ingredients.",
+            "photo": {
+              "file": "avatar-1.png",
+              "alt": "Portrait of Elena Martinez"
+            }
           },
           {
             "name": "James Okafor",
             "role": "General Manager",
-            "bio": "James brings over fifteen years of hospitality experience to The Restaurant. His warm, detail-oriented approach to service ensures every guest feels welcome from the moment they walk through the door."
+            "bio": "James brings over fifteen years of hospitality experience to The Restaurant. His warm, detail-oriented approach to service ensures every guest feels welcome from the moment they walk through the door.",
+            "photo": {
+              "file": "avatar-2.png",
+              "alt": "Portrait of James Okafor"
+            }
           }
         ]
       }
@@ -769,21 +1012,54 @@
         "restaurantName": "The Restaurant",
         "description": "A contemporary dining destination serving creative, locally sourced cuisine in a warm and inviting atmosphere. Located in downtown Springfield.",
         "socialLinks": [
-          { "platform": "instagram", "url": "https://instagram.com/therestaurant" },
-          { "platform": "facebook", "url": "https://facebook.com/therestaurant" },
-          { "platform": "yelp", "url": "https://yelp.com/biz/the-restaurant-springfield" },
-          { "platform": "tripadvisor", "url": "https://tripadvisor.com/the-restaurant" }
-        ]
+          {
+            "platform": "instagram",
+            "url": "https://instagram.com/therestaurant"
+          },
+          {
+            "platform": "facebook",
+            "url": "https://facebook.com/therestaurant"
+          },
+          {
+            "platform": "yelp",
+            "url": "https://yelp.com/biz/the-restaurant-springfield"
+          },
+          {
+            "platform": "tripadvisor",
+            "url": "https://tripadvisor.com/the-restaurant"
+          }
+        ],
+        "logo": {
+          "file": "logo.png",
+          "alt": "Restaurant logo"
+        }
       }
     ]
   },
   "publicPermissions": {
-    "menu-item": ["find", "findOne"],
-    "menu-category": ["find", "findOne"],
-    "reservation": ["find", "findOne", "create"],
-    "location": ["find", "findOne"],
-    "homepage": ["find"],
-    "about": ["find"],
-    "global": ["find"]
+    "menu-item": [
+      "find",
+      "findOne"
+    ],
+    "menu-category": [
+      "find",
+      "findOne"
+    ],
+    "reservation": [
+      "create"
+    ],
+    "location": [
+      "find",
+      "findOne"
+    ],
+    "homepage": [
+      "find"
+    ],
+    "about": [
+      "find"
+    ],
+    "global": [
+      "find"
+    ]
   }
 }

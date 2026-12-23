@@ -1,91 +1,49 @@
-# Strapi Configuration Skill - Development Guide
+# Strapi Configuration Skill: development notes
 
-## Overview
-
-This skill scaffolds fully configured Strapi projects from preset templates or custom descriptions. It generates content types, components, route-based middleware for auto-population, seed scripts, and public API permissions.
-
-## Directory Structure
+## Layout
 
 ```
-skills/strapi-configuration/
-├── CLAUDE.md                     # This file - development context
-├── SKILL.md                      # Skill definition (agentskills.io spec)
-├── README.md                     # User-facing documentation
-├── scripts/                      # Helper scripts (future)
-├── references/                    # Reference docs (future)
-└── templates/                    # Preset template definitions
-    ├── blog.json                 # Blog preset
-    ├── ecommerce.json            # E-commerce preset
-    ├── portfolio.json            # Portfolio preset
-    └── restaurant.json           # Restaurant preset
+SKILL.md                    # The skill: steps the agent follows
+README.md                   # For people installing the skill
+scripts/strapi-config.mjs   # inspect, apply, token, port, wait, verify (Node only, no packages)
+files/template-seed.ts      # Seed code copied into each project as src/template-seed.ts
+templates/*.json            # Preset templates
+assets/images/*.png         # Placeholder images the presets use
+notes/                      # Requirements and comparison notes (not loaded by the skill)
 ```
 
-## Key Conventions
+## How a run works
 
-### Template JSON Format
+1. `inspect` reads the target folder.
+2. `npx create-strapi@latest … --admin-email` creates the project and its first admin, with a generated password passed in `STRAPI_INITIAL_ADMIN_PASSWORD`.
+3. `apply` validates the template, then writes content types, components, middlewares, `src/template-seed.ts`, `seed/data.json`, `seed/images/` and `seed/template.json`, and wires `seedFromTemplate(strapi)` into `bootstrap` in `src/index.ts`.
+4. On every start, `bootstrap` sets up locales, seeds each empty content type, and grants missing public permissions.
+5. `port`, `wait` and `verify` start the project and check its REST API.
 
-Each template file MUST follow the Strapi schema format exactly:
+## Rules for changes
 
-**Content Types** require: `kind`, `collectionName`, `info` (singularName, pluralName, displayName, description), `options` (draftAndPublish), `pluginOptions`, `attributes`
+- **Never overwrite.** `apply` writes a file only if it is missing or already has the same content. Keep it that way: it is what makes a second run and an existing project safe.
+- **Generated TypeScript must compile in strict mode.** Strapi stops on a type error. Middlewares use `Core.MiddlewareFactory`; the seed uses `Core.Strapi`.
+- **Never write `'en'`.** Seed code reads the default locale from the i18n locales service.
+- **Never print secrets** in script output: admin password, API token, license key.
+- **Check every Strapi API against the source of the latest release** (`gh release list -R strapi/strapi`) and docs.strapi.io before changing it.
 
-**Components** require: `collectionName` (format: `components_<namespace>_<name>`), `info` (displayName, icon, description), `options`, `attributes`
+## Testing a change
 
-**Middlewares** require: each entry wrapped in `{ "populate": { ... } }`
-
-**Seed Data**: all entries are arrays (even single types use `[{...}]` format)
-
-### CLI Testing Command
+Create the test project without a license key in the environment. A project created while `STRAPI_LICENSE` is set stores paid-feature permissions, and creating a locale later fails once the key is gone.
 
 ```bash
-node packages/cli/create-strapi-app/bin/index.js /tmp/test-<name> --non-interactive
+env -u STRAPI_LICENSE bash -c 'STRAPI_INITIAL_ADMIN_PASSWORD="Aa1$(openssl rand -hex 16)" npx create-strapi@latest /tmp/test-app --non-interactive --dbclient=sqlite --typescript --no-example --no-git-init --use-npm --admin-email=test@example.com'
+node scripts/strapi-config.mjs apply blog /tmp/test-app
+node scripts/strapi-config.mjs port /tmp/test-app
+(cd /tmp/test-app && env -u STRAPI_LICENSE npm run develop > strapi.log 2>&1 &)
+node scripts/strapi-config.mjs wait /tmp/test-app && node scripts/strapi-config.mjs verify /tmp/test-app
 ```
 
-### Strapi API Patterns
+Run all four presets after a change to `files/template-seed.ts` or `scripts/strapi-config.mjs`. Delete the test project afterwards.
 
-- Controllers: `factories.createCoreController('api::<name>.<name>')`
-- Routes: `factories.createCoreRouter('api::<name>.<name>')`
-- Services: `factories.createCoreService('api::<name>.<name>')`
-- Documents API: `strapi.documents('api::<name>.<name>').create({ data, status: 'published' })`
-- Public permissions: `strapi.query('plugin::users-permissions.permission').create({ data: { action: 'api::<name>.<name>.<action>', role: publicRole.id } })`
+## Ideas not done yet
 
-### Middleware Populate Pattern
-
-```typescript
-export default (config, { strapi }) => {
-  return async (ctx, next) => {
-    if (!ctx.query.populate) {
-      ctx.query.populate = { /* populate config */ };
-    }
-    await next();
-  };
-};
-```
-
-Registered in routes with: `middlewares: ['api::<name>.default-populate']`
-
-## Adding a New Preset
-
-1. Create `templates/<preset-name>.json` following the structure of `blog.json`
-2. Include all 5 top-level sections: `contentTypes`, `components`, `middlewares`, `seedData`, `publicPermissions`
-3. Add the preset to the Available Presets table in `SKILL.md`
-4. Ensure all schema fields follow Strapi format (test by running the skill)
-
-## Common Pitfalls
-
-- **Missing `collectionName`/`info`/`options`** on content types or components - Strapi will fail to register them
-- **`draftAndPublish` as top-level key** instead of nested inside `options` - schema validation will fail
-- **Middleware without `populate` wrapper** - the populate config must be inside a `populate` key
-- **Relation `inversedBy`/`mappedBy` mismatch** - both sides of a relation must reference each other correctly
-- **Single type seed data as objects** instead of arrays - keep everything as arrays for consistency
-
-## Future Improvements
-
-- [ ] Add more presets (SaaS landing page, event management, real estate, news/magazine)
-- [ ] Support for i18n (internationalization) plugin configuration
-- [ ] Generate TypeScript types from content type schemas
-- [ ] Auto-run seed script after project creation
-- [ ] Support for custom plugins configuration
-- [ ] Add image/media seed data support (upload files during seeding)
-- [ ] Validation script to check template JSON against Strapi schema rules
-- [ ] Interactive mode: step-by-step content type builder
-- [ ] Support for Strapi v5 document service relations in seed data (two-pass seeding)
+- More presets (SaaS landing page, events, real estate, news).
+- A preset with a dynamic-zone page builder and `on` populate in the middleware.
+- Seeding users and the Authenticated role for sites with logins.
